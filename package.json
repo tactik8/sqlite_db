@@ -1,0 +1,36 @@
+{
+  "name": "sqliteDB",
+  "version": "0.0.1",
+  "description": "",
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "exports": {
+    ".": {
+      "require": "./dist/index.cjs",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+ "scripts": {
+    "test": "node --test src/tests/**/*.test.js",
+    "build": "rm -rf dist && npm run build:cjs && npm run build:esm",
+    "build:cjs": "npx esbuild src/index.js --bundle --minify --platform=node --format=cjs --external:node:* --outfile=dist/index.cjs",
+    "build:esm": "npx esbuild src/index.js --bundle --minify --platform=node --format=esm --external:node:* --outfile=dist/index.js",
+    "dev": "node src/index.js",
+    "start": "node dist/index.js"
+  },
+  "keywords": [],
+  "author": "Tactik8",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "jsonld_helpers": "github:tactik8/jsonldHelpers_v1",
+    "uuid": "^14.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "jest": "^30.3.0"
+  } 
+}
